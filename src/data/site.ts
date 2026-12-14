@@ -64,8 +64,6 @@ export const siteConfig = {
   // 上线前请替换为你自己的真实链接
   social: {
     github: 'https://github.com/xiaochen-afk',
-    email: 'mailto:xiaochen@example.com',
-    emailText: 'xiaochen@example.com',
   },
   copyrightYear: 2026,
 };

@@ -11,16 +11,10 @@ export function Footer() {
           <a
             href={siteConfig.social.github}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="transition-colors hover:text-dawn-peach"
           >
             GitHub
-          </a>
-          <a
-            href={siteConfig.social.email}
-            className="transition-colors hover:text-dawn-peach"
-          >
-            Email
           </a>
           <span className="text-ink-soft">Hosted on GitHub Pages</span>
         </div>

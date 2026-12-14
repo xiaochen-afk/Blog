@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Github, Mail, Menu, X } from 'lucide-react';
+import { Github, Menu, X } from 'lucide-react';
 import { navItems, siteConfig } from '../data/site';
 
 export function Navbar() {
@@ -79,25 +79,17 @@ export function Navbar() {
             ))}
           </div>
 
-          {/* 右侧社交图标 & 移动端菜单按钮 */}
+          {/* 右侧 GitHub 入口 & 移动端菜单按钮 */}
           <div className="flex items-center gap-2">
             <a
               href={siteConfig.social.github}
               target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              title="GitHub"
+              rel="noopener noreferrer"
+              aria-label="GitHub 主页"
+              title="GitHub · xiaochen-afk"
               className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/[0.07] text-ink-muted transition-colors hover:border-rose-300/40 hover:bg-white/15 hover:text-dawn-peach"
             >
               <Github className="h-4 w-4" />
-            </a>
-            <a
-              href={siteConfig.social.email}
-              aria-label="发送邮件"
-              title={siteConfig.social.emailText}
-              className="hidden h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/[0.07] text-ink-muted transition-colors hover:border-rose-300/40 hover:bg-white/15 hover:text-dawn-peach sm:flex"
-            >
-              <Mail className="h-4 w-4" />
             </a>
             <button
               type="button"
