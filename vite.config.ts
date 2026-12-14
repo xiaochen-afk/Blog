@@ -8,4 +8,10 @@ const base = process.env.VITE_BASE_PATH || '/';
 export default defineConfig({
   base,
   plugins: [react()],
+  server: {
+    port: 5172,
+  },
+  preview: {
+    port: 5172,
+  },
 });
