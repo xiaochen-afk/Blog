@@ -16,14 +16,11 @@ export function Navbar() {
             onClick={() => setMobileOpen(false)}
             className="group flex items-center gap-2.5"
           >
-            <span
-              className="flex h-9 w-9 items-center justify-center rounded-xl text-xs font-bold tracking-wide text-[#1c1018] shadow-glow transition-transform duration-200 group-hover:scale-105"
-              style={{
-                background: 'linear-gradient(135deg, #fb7185 0%, #fbbf24 100%)',
-              }}
-            >
-              {siteConfig.avatarText}
-            </span>
+            <img
+              src={`${import.meta.env.BASE_URL}logo.svg`}
+              alt="xiaochen logo"
+              className="h-9 w-9 rounded-xl shadow-glow transition-transform duration-200 group-hover:scale-105"
+            />
             <div className="leading-tight">
               <div className="text-sm font-bold tracking-tight text-ink">
                 {siteConfig.nickname}
