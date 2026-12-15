@@ -8,7 +8,9 @@ import {
   ChevronRight,
   Code2,
   Database,
-  FolderKanban,
+  BookOpen,
+  CalendarDays,
+  Clock3,
   Layers,
   Server,
   Sparkles,
@@ -21,6 +23,7 @@ import {
   type ProjectItem,
 } from '../data/site';
 import { ProjectModal } from '../components/ProjectModal';
+import { sortedPosts } from '../data/posts';
 
 const categoryIcons: Record<string, typeof Code2> = {
   frontend: Code2,
@@ -35,6 +38,15 @@ export function Home() {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
 
   const spotlight = featuredProjects[featuredIndex] ?? projects[0];
+  const totalAwards = projects.reduce(
+    (sum, project) => sum + (project.awards?.length ?? 0),
+    0
+  );
+  const nationalAwards = projects.reduce(
+    (sum, project) =>
+      sum + (project.awards?.filter((a) => a.tier === 'national').length ?? 0),
+    0
+  );
 
   const handlePrev = () => {
     setFeaturedIndex((prev) =>
@@ -72,6 +84,26 @@ export function Home() {
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-muted">
               {siteConfig.bio}
             </p>
+
+            <dl className="mt-6 grid max-w-md grid-cols-3 gap-3">
+              {[
+                { value: projects.length, label: '核心项目' },
+                { value: totalAwards, label: '竞赛获奖' },
+                { value: nationalAwards, label: '国家级奖项' },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="glass-subcard rounded-2xl px-3 py-2.5 text-center"
+                >
+                  <dt className="order-2 mt-0.5 block text-[11px] text-ink-soft">
+                    {stat.label}
+                  </dt>
+                  <dd className="font-mono text-xl font-bold text-ink">
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -239,65 +271,48 @@ export function Home() {
           </div>
         </div>
 
-        {/* 右侧 精选项目卡片列表 */}
+        {/* 右侧 最新文章：给访客一个回来的理由 */}
         <div className="glass-card rounded-3xl p-6 lg:col-span-7">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <FolderKanban className="h-4 w-4 text-dawn-peach" />
-              <h2 className="text-base font-bold text-ink">精选项目卡片</h2>
+              <BookOpen className="h-4 w-4 text-dawn-peach" />
+              <h2 className="text-base font-bold text-ink">最新文章</h2>
             </div>
             <Link
-              to="/projects"
+              to="/blog"
               className="text-xs font-medium text-dawn-peach transition-colors hover:text-dawn-secondary"
             >
-              进入项目页 →
+              全部文章 →
             </Link>
           </div>
 
           <div className="mt-4 space-y-3.5">
-            {featuredProjects.map((project) => (
-              <button
-                key={project.id}
-                type="button"
-                onClick={() => setActiveProject(project)}
-                className="glass-subcard glass-subcard-hover group flex w-full items-start justify-between gap-4 rounded-2xl p-4 text-left"
+            {sortedPosts.slice(0, 3).map((post) => (
+              <Link
+                key={post.slug}
+                to={`/blog/${post.slug}`}
+                className="glass-subcard glass-subcard-hover group block rounded-2xl p-4"
               >
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-bold text-ink group-hover:text-dawn-peach">
-                      {project.title}
-                    </span>
-                    <span className="dawn-pill-tag rounded-full px-2 py-0.5 text-[11px] font-medium">
-                      {project.category}
-                    </span>
-                    {project.awardSummary && (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-amber-300/30 bg-amber-400/15 px-2 py-0.5 text-[11px] font-medium text-amber-200">
-                        <Award className="h-3 w-3" />
-                        <span>{project.awardSummary}</span>
-                      </span>
-                    )}
-                  </div>
-                  <div className="mt-1 text-xs font-medium text-dawn-peach">
-                    负责：{project.role}
-                  </div>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-muted">
-                    {project.summary}
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {project.tags.slice(0, 4).map((tag) => (
-                      <span
-                        key={tag}
-                        className="font-mono text-[11px] text-ink-soft"
-                      >
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-ink-soft">
+                  <span className="dawn-pill-tag rounded-full px-2 py-0.5 font-medium">
+                    {post.category}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <CalendarDays className="h-3 w-3" />
+                    {post.date}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Clock3 className="h-3 w-3" />
+                    约 {post.readingMinutes} 分钟
+                  </span>
                 </div>
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.08] text-ink-muted transition-colors group-hover:border-rose-300/40 group-hover:text-dawn-peach">
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
-              </button>
+                <div className="mt-2 text-sm font-bold leading-snug text-ink group-hover:text-dawn-peach">
+                  {post.title}
+                </div>
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-muted">
+                  {post.summary}
+                </p>
+              </Link>
             ))}
           </div>
         </div>
@@ -323,7 +338,7 @@ export function Home() {
           to="/blog"
           className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-dawn-peach transition-colors hover:text-dawn-secondary"
         >
-          <span>博客栏目筹备中</span>
+          <span>去博客看看最新文章</span>
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </section>

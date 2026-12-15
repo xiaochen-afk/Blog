@@ -20,7 +20,7 @@ export function AmbientBackdrop() {
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, rgba(14, 18, 36, 0.4) 0%, rgba(16, 18, 36, 0.34) 50%, rgba(10, 13, 28, 0.6) 100%)',
+            'linear-gradient(180deg, rgba(14, 18, 36, 0.52) 0%, rgba(16, 18, 36, 0.46) 50%, rgba(10, 13, 28, 0.68) 100%)',
         }}
       />
 

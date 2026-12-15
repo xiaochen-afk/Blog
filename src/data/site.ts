@@ -58,7 +58,7 @@ export const siteConfig = {
   role: '全栈开发',
   greeting: "Hi, I'm",
   headline: '把想法打磨成清晰、好用且有质感的数字产品。',
-  bio: '全栈开发工程师，横跨现代 Web 开发、OpenHarmony 鸿蒙端交互与通信，以及 ROS / 视觉 SLAM 机器人系统实践。这里集中展示我的技术栈、核心项目以及即将上线的个人博客。',
+  bio: '全栈开发工程师，横跨现代 Web 开发、OpenHarmony 鸿蒙端交互与通信，以及 ROS / 视觉 SLAM 机器人系统实践。这里集中展示我的技术栈、核心项目，以及持续更新的博客文章。',
   status: '持续构建与打磨产品中',
   focusAreas: ['全栈 Web 开发', 'OpenHarmony 鸿蒙端', '设备与 ROS 通信', 'ORB_SLAM2 视觉定位'],
   // 上线前请替换为你自己的真实链接
@@ -72,7 +72,7 @@ export const navItems: NavItem[] = [
   { label: '首页', to: '/' },
   { label: '技术', to: '/tech' },
   { label: '项目', to: '/projects' },
-  { label: '博客', to: '/blog', badge: 'Soon' },
+  { label: '博客', to: '/blog' },
 ];
 
 export const techCategories: TechCategory[] = [
@@ -217,15 +217,15 @@ export const projects: ProjectItem[] = [
 
 export const blogRoadmap = [
   {
+    topic: 'OpenHarmony 设备通信复盘',
+    desc: '智能家居场景下指令下发、状态回传与多设备联动的联调记录',
+  },
+  {
+    topic: 'ROS / ORB_SLAM2 踩坑笔记',
+    desc: '深度相机接入、低照度建图与位姿跟踪的排障过程',
+  },
+  {
     topic: '全栈工程化实践',
-    desc: 'Monorepo、端到端类型校验与前后端协作提效总结',
-  },
-  {
-    topic: '服务端与数据库调优',
-    desc: '索引排查、缓存一致性、异步队列与高可用设计记录',
-  },
-  {
-    topic: '项目复盘与踩坑笔记',
-    desc: '从 0 到 1 独立上线产品的架构取舍与真实排障日志',
+    desc: '数据库设计、缓存一致性与独立部署上线的取舍总结',
   },
 ];
