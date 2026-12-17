@@ -54,6 +54,7 @@ export interface ProjectItem {
  */
 export const siteConfig = {
   nickname: 'xiaochen',
+  avatar: 'avatar.jpg',
   avatarText: 'XC',
   role: '全栈开发',
   greeting: "Hi, I'm",

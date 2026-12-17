@@ -36,6 +36,7 @@ export function Home() {
   const featuredProjects = projects.filter((p) => p.featured);
   const [featuredIndex, setFeaturedIndex] = useState(0);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const avatarUrl = `${import.meta.env.BASE_URL}${siteConfig.avatar}`;
 
   const spotlight = featuredProjects[featuredIndex] ?? projects[0];
   const totalAwards = projects.reduce(
@@ -67,17 +68,28 @@ export function Home() {
         {/* 左侧 Hero 个人名片 */}
         <div className="glass-card flex flex-col justify-between rounded-3xl p-6 sm:p-8 lg:col-span-7">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-rose-300/25 bg-white/[0.08] px-3 py-1 text-xs font-medium text-rose-100">
-              <span className="h-2 w-2 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(251,191,36,0.85)]" />
-              <span>{siteConfig.status}</span>
+            <div className="flex items-center gap-4">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-rose-300/35 shadow-[0_8px_24px_rgba(0,0,0,0.45)] sm:h-16 sm:w-16">
+                <img
+                  src={avatarUrl}
+                  alt={`${siteConfig.nickname} 头像`}
+                  className="h-full w-full scale-[1.06] object-cover"
+                />
+              </div>
+              <div className="min-w-0">
+                <div className="inline-flex items-center gap-2 rounded-full border border-rose-300/25 bg-white/[0.08] px-3 py-1 text-xs font-medium text-rose-100">
+                  <span className="h-2 w-2 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(251,191,36,0.85)]" />
+                  <span>{siteConfig.status}</span>
+                </div>
+
+                <h1 className="mt-2 font-serif text-2xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[40px] lg:leading-[1.15]">
+                  {siteConfig.greeting}{' '}
+                  <span className="dawn-gradient-text">{siteConfig.nickname}</span>.
+                </h1>
+              </div>
             </div>
 
-            <h1 className="mt-5 font-serif text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[42px] lg:leading-[1.2]">
-              {siteConfig.greeting}{' '}
-              <span className="dawn-gradient-text">{siteConfig.nickname}</span>.
-            </h1>
-
-            <p className="mt-3 text-base font-semibold text-ink sm:text-lg">
+            <p className="mt-4 text-base font-semibold text-ink sm:text-lg">
               {siteConfig.role} · {siteConfig.headline}
             </p>
 

@@ -5,6 +5,7 @@ import { navItems, siteConfig } from '../data/site';
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const avatarUrl = `${import.meta.env.BASE_URL}${siteConfig.avatar}`;
 
   return (
     <header className="sticky top-0 z-40 px-4 pt-4 sm:px-6">
@@ -16,11 +17,13 @@ export function Navbar() {
             onClick={() => setMobileOpen(false)}
             className="group flex items-center gap-2.5"
           >
-            <img
-              src={`${import.meta.env.BASE_URL}logo.svg`}
-              alt="xiaochen logo"
-              className="h-9 w-9 rounded-xl shadow-glow transition-transform duration-200 group-hover:scale-105"
-            />
+            <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-full ring-1 ring-white/25 shadow-glow transition-transform duration-200 group-hover:scale-105">
+              <img
+                src={avatarUrl}
+                alt={`${siteConfig.nickname} 头像`}
+                className="h-full w-full scale-[1.06] object-cover"
+              />
+            </span>
             <div className="leading-tight">
               <div className="text-sm font-bold tracking-tight text-ink">
                 {siteConfig.nickname}
